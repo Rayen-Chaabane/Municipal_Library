@@ -151,3 +151,11 @@ void libereH(listeH*l){
     l->queue=NULL;
     printf("histprique est supprimé avec succeès");
 }
+void initialiserFichierH() {
+    FILE *fp = fopen("historique.txt", "w");
+    if (fp == NULL) {
+        printf("Erreur de creation du fichier\n");
+        return;
+    }
+    fclose(fp);
+}
