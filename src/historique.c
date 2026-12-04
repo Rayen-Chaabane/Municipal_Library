@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "historique.h"
+#include "HISTORIQUE.h"
 #include<string.h>
 #include <stdlib.h>
 #include<stdbool.h>
@@ -21,6 +21,30 @@ bool compdate(char de[],char dr[]){
     if (m1>m2) return false;
     return j2>j1;
 
+}
+bool datevalide(char* date){
+    int jour, mois, annee;
+    if (sscanf(date, "%d/%d/%d", &jour, &mois, &annee) != 3){
+        return false;
+    }
+    if (annee < 1900 || annee > 2100){
+        return false;
+    }
+    if (mois < 1 || mois > 12){
+        return false;
+    }
+    if (jour < 1 || jour > 31){
+        return false;
+    }
+    if ((mois == 4 || mois == 6 || mois == 9 || mois == 11) && jour > 30){
+        return false;
+    }
+    if (mois == 2){
+        if (( jour > 29) || ( jour > 28)){
+            return false;
+        }
+    }
+    return true;
 }
 void ajouterhistorique(listeH*l){
     historique*r=malloc(sizeof(historique));
@@ -52,7 +76,7 @@ void ajouterhistorique(listeH*l){
         }while((!datevalide(r->dateretour)) || (!(compdate(r->dateemprunte,r->dateretour))));
     }
     r->suiv = NULL;
-    if(estvide(l)){
+    if(estvideH(l)){
         l->tete=r;
         l->queue=r;
     }
@@ -151,11 +175,4 @@ void libereH(listeH*l){
     l->queue=NULL;
     printf("histprique est supprimé avec succeès");
 }
-void initialiserFichierH() {
-    FILE *fp = fopen("historique.txt", "w");
-    if (fp == NULL) {
-        printf("Erreur de creation du fichier\n");
-        return;
-    }
-    fclose(fp);
-}
+
