@@ -1,6 +1,10 @@
-#ifndef HISTORIQUE
-#define HISTORIQUE
-typedef struct historique {
+#ifndef HISTORIQUE_H
+#define HISTORIQUE_H
+
+#include <stdbool.h>
+
+typedef struct historique
+{
     int idL;
     int idA;
     char T[20];
@@ -8,18 +12,22 @@ typedef struct historique {
     char dateretour[11];
     struct historique *suiv;
 } historique;
-typedef struct listeH {
+
+typedef struct listeH
+{
     historique *tete;
     historique *queue;
 } listeH;
-void inithistorique(listeH* l);
-bool estvideH(listeH*l);
-bool compdate(char de[],char dr[]);
-void ajouterhistorique(listeH*l);
-void afficheH(listeH*l);
-int rechercherH(listeH*l,historique*h);
-void EnregistreH(listeH*l);
+
+void inithistorique(listeH *l);
+bool estvideH(listeH *l);
+bool compdate(char de[], char dr[]);
+void ajouterhistorique(listeH *l);
+void afficheH(listeH *l);
+int rechercherH(listeH *l, historique *h);
+void EnregistreH(listeH *l);
 void chargerH(listeH *l);
-void libereH(listeH*l);
+void libereH(listeH *l);
 void initialiserFichierH();
+
 #endif

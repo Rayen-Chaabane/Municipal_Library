@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "HISTORIQUE.h"
+#include "historique.h"
 #include<string.h>
 #include <stdlib.h>
 #include<stdbool.h>
@@ -20,9 +20,8 @@ bool compdate(char de[],char dr[]){
     if(m1<m2) return true;
     if (m1>m2) return false;
     return j2>j1;
-
 }
-bool datevalide(char* date){
+bool datevalide_res(char* date){
     int jour, mois, annee;
     if (sscanf(date, "%d/%d/%d", &jour, &mois, &annee) != 3){
         return false;
@@ -69,11 +68,11 @@ void ajouterhistorique(listeH*l){
         do{
             printf("donne date de lemprunt");
             scanf("%10s",r->dateemprunte);
-        }while(!datevalide(r->dateemprunte));
+        }while(!datevalide_res(r->dateemprunte));
         do {
             printf("donne date de retour");
             scanf("%10s",r->dateretour);
-        }while((!datevalide(r->dateretour)) || (!(compdate(r->dateemprunte,r->dateretour))));
+        }while((!datevalide_res(r->dateretour)) || (!(compdate(r->dateemprunte,r->dateretour))));
     }
     r->suiv = NULL;
     if(estvideH(l)){

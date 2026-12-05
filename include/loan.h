@@ -1,8 +1,8 @@
-
 #ifndef LOAN_H
 #define LOAN_H
 
 #include "common.h"
+#include "book.h"
 
 typedef struct Loan
 {
@@ -26,8 +26,5 @@ void liberer_emprunts(Loan **);
 Loan *rechercher_emprunt(Loan *, int);
 int sauvegarder_emprunts(Loan *, const char *);
 int charger_emprunts(Loan **, const char *);
-
-
-
 
 #endif
