@@ -1,5 +1,5 @@
 #include<stdio.h>
-#include"Reservation.h"
+#include"reservation.h"
 #include<stdlib.h>
 #include<string.h>
 #include<stdbool.h>
@@ -42,7 +42,7 @@ void ajouterreser(fileR*f){
     }
     printf("reservation ajouter avec succes");
 }
-void affichereservation(fileR* f){
+void afficherreservation(fileR* f){
     reservation*r=f->front;
     while(r!=NULL){
         printf("idR: %d, idL: %d, idA: %d, date: %02d/%02d/%04d\n",r->idR, r->idL, r->idA,r->date.day, r->date.month, r->date.year);

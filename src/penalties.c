@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "penalties.h"
+#include "penalities.h"
 void initPenalites(ListePenalites *l)
 {
     l->tete = NULL;
