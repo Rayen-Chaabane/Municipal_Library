@@ -25,7 +25,8 @@ typedef struct
     noeudb *first;
     int nbr;
 } listb;//pile
-listb *creer_liste_livre(const char*);//get list(pile)from database
+listb *creer_liste(void);
+listb *get_liste_livre(const char*);//get list(pile)from database
 int ajouter_livre(listb*,Book*);//guarantie que id ne se repete pas 
 noeudb *recherche_livre_par_id(listb*,int);
 int modifier_livre(listb*,int);//donner l id pour modifier le livre /retourne -1 si probleme 0 sinon
@@ -37,11 +38,13 @@ void changer_etat_livre(listb*,int);//traitement avec l id
 int compter_livre_dispo(listb*);
 int est_dispo(listb*,Book*);
 int prix(listb*,double);//donner la somme elle te donne les livres 
-int sauvegarde_livre(listb*,const char *f);
+int sauvegarde_livre(listb*,FILE*);
 void liberer_liste_livre(listb *L);//libere toute la pile
-int  valide_saisie_livre(Book*);//contrainte sur saisie
+Book *creer_livre(void);//contrainte sur saisie
 void afficher_tous_livres(listb *);       // affichage du catalogue complet
 void afficher_livre(const Book *);        // affichage d'un seul livre
 int  empiler_livre(listb *, Book );  //a utiliser dans ajout livre
+void Affichage_dataBase(char*);
+
 
 #endif
