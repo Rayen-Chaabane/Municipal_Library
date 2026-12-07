@@ -2,7 +2,7 @@
 #define MEMBRE_H
 #define MAX_CH 100
 # include "common.h"
-typedef membreStatus{
+typedef struct membreStatus{
     ACTIVE;
     SUSPENDED;
 }membreStatus;
@@ -18,7 +18,7 @@ typedef struct member
     membreStatus etat;
 } member;
 typedef struct noeudm {
-    Member val;
+    member val;
     struct noeudm *next;
 } noeudm;
 

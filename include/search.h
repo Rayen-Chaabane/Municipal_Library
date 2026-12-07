@@ -3,5 +3,5 @@
 #include "membre.h"
 #include "book.h"
 void search_books(Book *);
-void search_members(member *)
+void search_members(member *);
 #endif
