@@ -7,7 +7,7 @@
 #include "book.h"
 #include "loan.h"
 #include "reservation.h"
-#include "historique.h"
+#include "historique2.h"
 #include "member.h"
 
 #define BOOK_FILE "books.txt"
