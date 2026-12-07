@@ -1,8 +1,8 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include "../include/loan.h"
-#include "../include/book.h"
+#include "loan.h"
+#include "book.h"
 
 /* Borrow a book */
 int emprunter(listb *L, Loan **loans, int member_id,
@@ -71,7 +71,7 @@ void afficher_emprunts(Loan *loans)
     {
         printf("Loan ID: %d | Member: %d | Book: %d | Status: %s\n",
                p->loan_id, p->member_id, p->copy_id,
-               p->status);
+               p->status == ACTIVE ? "ACTIVE" : "RETURNED");
     }
 }
 

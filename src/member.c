@@ -8,7 +8,7 @@
 
 /* The members are stored in a dynamic array.
    nb = number of members currently in the array. */
-static int nb = 0;
+int nb = 0;
 
 /* Returns the position of the member with this id, or -1 */
 static int find_index(member *m, int id)
