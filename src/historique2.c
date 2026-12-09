@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include "historique2.h"
-
+#define HISTORIQUE_FILE "data/historique.txt"
 static bool datevalideH(Date d)
 {
     int jours[] = {31,28,31,30,31,30,31,31,30,31,30,31};
@@ -165,7 +165,7 @@ void EnregistreH(listH2 *l)
     if (l == NULL)
         return;
 
-    FILE *fp = fopen("historique.txt", "w");
+    FILE *fp = fopen(HISTORIQUE_FILE, "w");
 
     if (fp == NULL)
     {
@@ -198,7 +198,7 @@ void chargerH(listH2 *l)
     if (l == NULL)
         return;
 
-    FILE *fp = fopen("historique.txt", "r");
+    FILE *fp = fopen(HISTORIQUE_FILE, "r");
 
     if (fp == NULL)
     {
