@@ -7,7 +7,7 @@
 #include "common.h"
 #include "book.h"
 #include "member.h"
-#define RESERVATION_FILE "data/reservation.txt"
+#define RESERVATION_FILE "data/reservations.txt"
 
 
 
@@ -71,18 +71,16 @@ bool rechercherreservation(fileR*f,int id){
     return false;
 }
 
-
 void ajouterreser(fileR *f, listb *livres, member *membres)
 {
-    if(f == NULL || livres == NULL || membres == NULL)
+    if (f == NULL || livres == NULL || membres == NULL)
     {
         printf("Erreur : liste invalide\n");
         return;
     }
 
     reservation *r = malloc(sizeof(reservation));
-
-    if(r == NULL)
+    if (r == NULL)
     {
         printf("Erreur d'allocation de memoire\n");
         return;
@@ -90,12 +88,10 @@ void ajouterreser(fileR *f, listb *livres, member *membres)
 
     int id = 1;
     reservation *q = f->front;
-
-    while(q != NULL)
+    while (q != NULL)
     {
-        if(q->idR >= id)
+        if (q->idR >= id)
             id = q->idR + 1;
-
         q = q->suiv;
     }
 
@@ -103,26 +99,22 @@ void ajouterreser(fileR *f, listb *livres, member *membres)
     printf("ID reservation attribue : %d\n", r->idR);
 
     printf("Donner id livre : ");
-    if(scanf("%d", &r->idL) != 1)
+    if (scanf("%d", &r->idL) != 1)
     {
         printf("ID invalide\n");
         free(r);
         return;
     }
 
-    if(!livreExiste(livres, r->idL))
+    noeudb *p = recherche_livre_par_id(livres, r->idL);
+    if (p == NULL)
     {
         printf("Ce livre n'existe pas\n");
         free(r);
         return;
     }
 
-    noeudb *p = livres->first;
-
-    while(p != NULL && p->val.id != r->idL)
-        p = p->next;
-
-    if(p->val.nbr_copy_avaible > 0)
+    if (p->val.nbr_copy_avaible > 0)
     {
         printf("Des copies sont disponibles. Reservation inutile\n");
         free(r);
@@ -130,19 +122,15 @@ void ajouterreser(fileR *f, listb *livres, member *membres)
     }
 
     printf("Donner id adherent : ");
-    if(scanf("%d", &r->idA) != 1)
+    if (scanf("%d", &r->idA) != 1)
     {
         printf("ID invalide\n");
         free(r);
         return;
     }
 
-    noeudm *m = (noeudm *)membres;
-
-    while(m != NULL && m->val.id != r->idA)
-        m = m->next;
-
-    if(m == NULL)
+    /* Use member_exists (or your actual member lookup) instead of casting member* to noeudm* */
+    if (!member_exists(membres, r->idA))
     {
         printf("Cet adherent n'existe pas\n");
         free(r);
@@ -150,7 +138,7 @@ void ajouterreser(fileR *f, listb *livres, member *membres)
     }
 
     printf("Donner le jour : ");
-    if(scanf("%d", &r->date.day) != 1)
+    if (scanf("%d", &r->date.day) != 1)
     {
         printf("Date invalide\n");
         free(r);
@@ -158,7 +146,7 @@ void ajouterreser(fileR *f, listb *livres, member *membres)
     }
 
     printf("Donner le mois : ");
-    if(scanf("%d", &r->date.month) != 1)
+    if (scanf("%d", &r->date.month) != 1)
     {
         printf("Date invalide\n");
         free(r);
@@ -166,14 +154,14 @@ void ajouterreser(fileR *f, listb *livres, member *membres)
     }
 
     printf("Donner l'annee : ");
-    if(scanf("%d", &r->date.year) != 1)
+    if (scanf("%d", &r->date.year) != 1)
     {
         printf("Date invalide\n");
         free(r);
         return;
     }
 
-    if(!datevalide(r->date))
+    if (!datevalide(r->date))
     {
         printf("Date invalide\n");
         free(r);
@@ -182,7 +170,7 @@ void ajouterreser(fileR *f, listb *livres, member *membres)
 
     r->suiv = NULL;
 
-    if(estvide(f))
+    if (estvide(f))
     {
         f->front = r;
         f->rear = r;
@@ -195,7 +183,6 @@ void ajouterreser(fileR *f, listb *livres, member *membres)
 
     printf("Reservation ajoutee avec succes\n");
 }
-
 void traiterreservation(fileR*f){
     if(estvide(f)){
         printf("aucune reservation a traiter\n");
@@ -317,6 +304,10 @@ void annulerreservation(fileR *f,int id){
 }
 void afficherreservation(fileR* f){
     reservation*r=f->front;
+    if (estvide(f)){
+        printf("aucune reservation\n");
+        return;
+    }   
     while(r!=NULL){
         printf("idR: %d, idL: %d, idA: %d, date: %02d/%02d/%04d\n",r->idR, r->idL, r->idA,r->date.day, r->date.month, r->date.year);
         r=r->suiv;

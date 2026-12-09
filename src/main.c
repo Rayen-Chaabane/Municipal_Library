@@ -379,7 +379,7 @@ void menu_reservations(fileR *reservations, listb *books, member *members)
         printf("1. Ajouter\n");
         printf("2. Afficher\n");
         printf("3. Annuler\n");
-        printf("4. Traiter la prochaine\n");
+        printf("4. Anul\n");
         printf("0. Retour\nChoix : ");
 
         scanf("%d", &choix);
@@ -410,11 +410,9 @@ void menu_reservations(fileR *reservations, listb *books, member *members)
             break;
 
         case 4:
-            if (estvide(reservations))
-                printf("Aucune reservation.\n");
-            else
-                traiterreservation(reservations);
-
+            printf("ID reservation : ");
+            scanf("%d", &id);
+            void annulerreservation(fileR *f, int id);
             break;
         }
 
