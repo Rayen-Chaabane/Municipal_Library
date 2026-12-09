@@ -130,5 +130,5 @@ Nous remercions notre professeur pour son accompagnement et les connaissances tr
 Ce travail représente une expérience enrichissante, tant sur le plan technique que collaboratif, et constitue une étape importante dans notre formation d'ingénieurs.
 
 ---
-
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/rayen-chaabane/municipal_library?utm_source=readme&utm_medium=badge)
 **Projet réalisé dans le cadre de notre formation en informatique.**
