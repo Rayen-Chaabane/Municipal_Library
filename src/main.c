@@ -15,12 +15,12 @@
 #define BOOK_FILE "data/books.txt"
 #define LOAN_FILE "data/loans.txt"
 
-Loan *emprunt_actif(Loan *l, int member_id, int book_id)
+Loan *emprunt_actif(Loan *l, int loan_id, int book_id)
 {
     while (l != NULL)
     {
         if (l->status == ACTIVE && l->copy_id == book_id &&
-            (member_id == -1 || l->member_id == member_id))
+            (loan_id == -1 || l->loan_id == loan_id))
             return l;
 
         l = l->next;
@@ -275,11 +275,11 @@ void menu_emprunts(listb *books, Loan **loans, listH2 *history,
             break;
 
         case 2:
-            printf("ID livre : ");
+            printf("ID emprunt : ");
 
-            if (scanf("%d", &book_id) != 1)
+            if (scanf("%d", &loan_id) != 1)
             {
-                printf("ID livre invalide.\n");
+                printf("ID emprunt invalide.\n");
 
                 while ((c = getchar()) != '\n' && c != EOF)
                     ;
@@ -294,18 +294,18 @@ void menu_emprunts(listb *books, Loan **loans, listH2 *history,
             {
                 printf("Date retour invalide.\n");
 
-                while ((c = getchar()) != '\n' && c != EOF)
+                while ((c = getchar()) != '\n' )
                     ;
 
                 break;
             }
 
-            while ((c = getchar()) != '\n' && c != EOF)
+            while ((c = getchar()) != '\n' )
                 ;
 
-            p = emprunt_actif(*loans, -1, book_id);
+            p = emprunt_actif(*loans, loan_id, book_id);
 
-            if (p != NULL && retourner(books, *loans, book_id, d_ret))
+            if (p != NULL && retourner(books, *loans, loan_id, d_ret))
             {
                 printf("Livre retourne.\n");
 

@@ -38,6 +38,7 @@ int emprunter(listb *L, Loan **loans, member *membres,
     if (b->val.nbr_copy_avaible <= 0)
     {
         printf("Aucun exemplaire disponible.\n");
+        printf("vous pouvez reserver le livre.\n");
         return 0;
     }
 
@@ -90,12 +91,21 @@ int emprunter(listb *L, Loan **loans, member *membres,
 }
 
 /* Return a book */
-int retourner(listb *L, Loan *loans, int book_id, Date return_date)
+static int date_avant(Date a, Date b)
+{
+    if (a.year != b.year)
+        return a.year < b.year;
+    if (a.month != b.month)
+        return a.month < b.month;
+    return a.day < b.day;
+}
+
+int retourner(listb *L, Loan *loans, int loan_id, Date return_date)
 {
     Loan *p;
-    noeudb *b = recherche_livre_par_id(L, book_id);
+    noeudb *b;
 
-    if (b == NULL)
+    if (L == NULL || loans == NULL)
         return 0;
 
     if (!datevalide(return_date))
@@ -106,18 +116,19 @@ int retourner(listb *L, Loan *loans, int book_id, Date return_date)
 
     for (p = loans; p != NULL; p = p->next)
     {
-        if (p->copy_id == book_id && p->status == ACTIVE)
+        if (p->loan_id == loan_id && p->status == ACTIVE)
         {
-            if (return_date.year < p->borrowing_date.year ||
-                (return_date.year == p->borrowing_date.year &&
-                 return_date.month < p->borrowing_date.month) ||
-                (return_date.year == p->borrowing_date.year &&
-                 return_date.month == p->borrowing_date.month &&
-                 return_date.day < p->borrowing_date.day))
+            if (date_avant(return_date, p->borrowing_date))
             {
                 printf("Date de retour invalide.\n");
                 return 0;
             }
+
+            b = recherche_livre_par_id(L, p->copy_id);
+            if (b == NULL){
+                printf("Livre non trouve.\n");
+                return 0;
+            }       
 
             p->status = RETURNED;
             p->return_date = return_date;
@@ -127,6 +138,7 @@ int retourner(listb *L, Loan *loans, int book_id, Date return_date)
         }
     }
 
+    printf("Aucun emprunt actif trouve pour cet adherent.\n");
     return 0;
 }
 

@@ -23,7 +23,7 @@
 100023;Livre 23;Auteur 23;Roman;2008;35.50;4
 100024;Livre 24;Auteur 24;Roman;2009;36.50;5
 100025;Livre 25;Auteur 25;Roman;2010;37.50;1
-100026;Livre 26;Auteur 26;Roman;2011;38.50;2
+100026;Livre 26;Auteur 26;Roman;2011;38.50;1
 100027;Livre 27;Auteur 27;Roman;2012;39.50;3
 100028;Livre 28;Auteur 28;Roman;2013;40.50;4
 100029;Livre 29;Auteur 29;Roman;2014;41.50;5
@@ -32,9 +32,9 @@
 100032;Livre 32;Auteur 32;Roman;2017;44.50;3
 100033;Livre 33;Auteur 33;Roman;2018;45.50;4
 100034;Livre 34;Auteur 34;Roman;2019;46.50;5
-100035;Livre 35;Auteur 35;Roman;2020;12.50;1
+100035;Livre 35;Auteur 35;Roman;2020;12.50;0
 100036;Livre 36;Auteur 36;Roman;2021;13.50;2
 100037;Livre 37;Auteur 37;Roman;2022;14.50;3
 100038;Livre 38;Auteur 38;Roman;2023;15.50;4
 100039;Livre 39;Auteur 39;Roman;2024;16.50;5
-100040;Livre 40;Auteur 40;Roman;2025;17.50;1
+100040;Livre 40;Auteur 40;Roman;2025;17.50;0
