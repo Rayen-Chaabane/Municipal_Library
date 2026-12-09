@@ -7,6 +7,7 @@
 #include "common.h"
 #include "book.h"
 #include "member.h"
+#define RESERVATION_FILE "data/reservation.txt"
 
 
 
@@ -212,7 +213,7 @@ void traiterreservation(fileR*f){
 }
 
 void enregistrerreservation(fileR*f){
-    FILE*fp=fopen("reservation.txt","w");
+    FILE*fp=fopen(RESERVATION_FILE,"w");
 
     if(fp==NULL){
         printf("erreur d'ouverture du fichier\n");
@@ -232,7 +233,7 @@ void enregistrerreservation(fileR*f){
 }
 
 void chargerreservation(fileR *f){
-    FILE *fp=fopen("reservation.txt","r");
+    FILE *fp=fopen(RESERVATION_FILE ,"r");
 
     if(fp==NULL){
         printf("Erreur d'ouverture du fichier\n");
