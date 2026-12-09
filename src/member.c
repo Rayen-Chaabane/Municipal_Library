@@ -6,20 +6,24 @@
 
 #define MEMBER_FILE "data/members.txt"
 
-int nb = 0;
-
-static int find_index(member *m, int id)
+void listm_init(listm *L)
 {
-    int i;
-    for (i = 0; i < nb; i++)
-        if (m[i].id == id)
-            return i;
-    return -1;
+    L->first = NULL;
+    L->nbr = 0;
 }
 
-int member_exists(member *m, int id)
+member *member_find(listm *L, int id)
 {
-    return find_index(m, id) != -1;
+    noeudm *p;
+    for (p = L->first; p != NULL; p = p->next)
+        if (p->val.id == id)
+            return &p->val;
+    return NULL;
+}
+
+int member_exists(listm *L, int id)
+{
+    return member_find(L, id) != NULL;
 }
 
 static const char *status_text(membreStatus s)
@@ -27,14 +31,33 @@ static const char *status_text(membreStatus s)
     return (s == MEMBER_ACTIVE) ? "Active" : "Suspended";
 }
 
-int members_load(member **m)
+void member_free(listm *L)
+{
+    noeudm *cur = L->first;
+    noeudm *tmp;
+
+    while (cur != NULL)
+    {
+        tmp = cur;
+        cur = cur->next;
+        free(tmp);
+    }
+
+    L->first = NULL;
+    L->nbr = 0;
+}
+
+int members_load(listm *L)
 {
     FILE *f = fopen(MEMBER_FILE, "r");
     char line[512];
     member tmp;
     int etat;
+    noeudm *last = NULL;
+    noeudm *n;
 
-    nb = 0;
+    member_free(L);              /* L must have been initialised with listm_init */
+
     if (f == NULL)
         return 0;
 
@@ -47,109 +70,117 @@ int members_load(member **m)
                    &tmp.date_inscription.year,
                    &tmp.nb_emprunts, &etat) == 9)
         {
-            member *p = realloc(*m, (nb + 1) * sizeof(member));
-            if (p == NULL)
+            n = malloc(sizeof(noeudm));
+            if (n == NULL)
                 break;
 
-            *m = p;
             tmp.etat = (etat == 1) ? MEMBER_SUSPENDED : MEMBER_ACTIVE;
-            (*m)[nb] = tmp;
-            nb++;
+            n->val = tmp;
+            n->next = NULL;
+
+            if (last == NULL)
+                L->first = n;
+            else
+                last->next = n;
+
+            last = n;
+            L->nbr++;
         }
     }
 
     fclose(f);
-    return nb;
+    return L->nbr;
 }
 
-int member_save(member *m)
+int member_save(listm *L)
 {
     FILE *f = fopen(MEMBER_FILE, "w");
-    int i;
+    noeudm *p;
 
     if (f == NULL)
         return -1;
 
-    for (i = 0; i < nb; i++)
+    for (p = L->first; p != NULL; p = p->next)
         fprintf(f, "%d;%s;%s;%s;%02d/%02d/%04d;%d;%d\n",
-                m[i].id, m[i].nom, m[i].prenom, m[i].email,
-                m[i].date_inscription.day,
-                m[i].date_inscription.month,
-                m[i].date_inscription.year,
-                m[i].nb_emprunts, (int)m[i].etat);
+                p->val.id, p->val.nom, p->val.prenom, p->val.email,
+                p->val.date_inscription.day,
+                p->val.date_inscription.month,
+                p->val.date_inscription.year,
+                p->val.nb_emprunts, (int)p->val.etat);
 
     fclose(f);
     return 0;
 }
 
-void member_free(member **m)
+void member_add(listm *L)
 {
-    free(*m);
-    *m = NULL;
-    nb = 0;
-}
+    noeudm *n;
+    noeudm *p;
+    noeudm *last = NULL;
+    int max = 0;
 
-void member_add(member **m)
-{
-    member n;
-    member *p;
-    int i, max = 0;
-
-    for (i = 0; i < nb; i++)
-        if ((*m)[i].id > max)
-            max = (*m)[i].id;
-
-    n.id = max + 1;
-
-    printf("Last name: ");
-    scanf(" %99[^\n]", n.nom);
-
-    printf("First name: ");
-    scanf(" %99[^\n]", n.prenom);
-
-    do
-    {
-        printf("Email: ");
-        scanf(" %99[^\n]", n.email);
-
-        if (strchr(n.email, '@') == NULL)
-            printf("Invalid email (missing @).\n");
-
-    } while (strchr(n.email, '@') == NULL);
-
-    printf("Registration date (day month year): ");
-    scanf("%d %d %d", &n.date_inscription.day,
-                      &n.date_inscription.month,
-                      &n.date_inscription.year);
-
-    n.nb_emprunts = 0;
-    n.etat = MEMBER_ACTIVE;
-
-    p = realloc(*m, (nb + 1) * sizeof(member));
-
-    if (p == NULL)
+    n = malloc(sizeof(noeudm));
+    if (n == NULL)
     {
         printf("Memory error.\n");
         return;
     }
 
-    *m = p;
-    (*m)[nb] = n;
-    nb++;
+    for (p = L->first; p != NULL; p = p->next)
+    {
+        if (p->val.id > max)
+            max = p->val.id;
+        last = p;
+    }
 
-    printf("Member added with ID %d.\n", n.id);
+    n->val.id = max + 1;
+
+    printf("Last name: ");
+    scanf(" %99[^\n]", n->val.nom);
+
+    printf("First name: ");
+    scanf(" %99[^\n]", n->val.prenom);
+
+    do
+    {
+        printf("Email: ");
+        scanf(" %99[^\n]", n->val.email);
+
+        if (strchr(n->val.email, '@') == NULL)
+            printf("Invalid email (missing @).\n");
+
+    } while (strchr(n->val.email, '@') == NULL);
+
+    printf("Registration date (day month year): ");
+    scanf("%d %d %d", &n->val.date_inscription.day,
+                      &n->val.date_inscription.month,
+                      &n->val.date_inscription.year);
+
+    n->val.nb_emprunts = 0;
+    n->val.etat = MEMBER_ACTIVE;
+    n->next = NULL;
+
+    if (last == NULL)
+        L->first = n;
+    else
+        last->next = n;
+
+    L->nbr++;
+
+    printf("Member added with ID %d.\n", n->val.id);
 }
 
-void member_modify(member *m)
+void member_modify(listm *L)
 {
-    int id, i, choix;
+    int id, choix;
+    member *m;
 
     printf("Member ID: ");
     scanf("%d", &id);
 
-    i = find_index(m, id);
+    m = member_find(L, id);
 
-    if (i == -1)
+    if (m == NULL)
     {
         printf("Member not found.\n");
         return;
@@ -163,22 +194,22 @@ void member_modify(member *m)
     {
         case 1:
             printf("New last name: ");
-            scanf(" %99[^\n]", m[i].nom);
+            scanf(" %99[^\n]", m->nom);
             break;
 
         case 2:
             printf("New first name: ");
-            scanf(" %99[^\n]", m[i].prenom);
+            scanf(" %99[^\n]", m->prenom);
             break;
 
         case 3:
             printf("New email: ");
-            scanf(" %99[^\n]", m[i].email);
+            scanf(" %99[^\n]", m->email);
             break;
 
         case 4:
-            m[i].etat = (m[i].etat == MEMBER_ACTIVE)
-                        ? MEMBER_SUSPENDED : MEMBER_ACTIVE;
+            m->etat = (m->etat == MEMBER_ACTIVE)
+                      ? MEMBER_SUSPENDED : MEMBER_ACTIVE;
             break;
 
         default:
@@ -189,18 +220,25 @@ void member_modify(member *m)
     printf("Member updated.\n");
 }
 
-void member_delete(member **m, Loan *l, fileR *res)
+void member_delete(listm *L, Loan *l, fileR *res)
 {
-    int id, i;
+    int id;
     Loan *ln;
     reservation *r;
+    noeudm *prev = NULL;
+    noeudm *cur;
 
     printf("Member ID: ");
     scanf("%d", &id);
 
-    i = find_index(*m, id);
+    cur = L->first;
+    while (cur != NULL && cur->val.id != id)
+    {
+        prev = cur;
+        cur = cur->next;
+    }
 
-    if (i == -1)
+    if (cur == NULL)
     {
         printf("Member not found.\n");
         return;
@@ -224,22 +262,22 @@ void member_delete(member **m, Loan *l, fileR *res)
         }
     }
 
-    for (; i < nb - 1; i++)
-        (*m)[i] = (*m)[i + 1];
+    if (prev == NULL)
+        L->first = cur->next;      /* deleting the head */
+    else
+        prev->next = cur->next;
 
-    nb--;
-
-    if (nb == 0)
-        member_free(m);
+    free(cur);
+    L->nbr--;
 
     printf("Member deleted.\n");
 }
 
-void member_display(member *m)
+void member_display(listm *L)
 {
-    int i;
+    noeudm *p;
 
-    if (nb == 0)
+    if (L->nbr == 0)
     {
         printf("No members.\n");
         return;
@@ -248,11 +286,11 @@ void member_display(member *m)
     printf("%-4s %-15s %-15s %-25s %-10s %-5s %s\n",
            "ID", "Last name", "First name", "Email", "Date", "Loans", "Status");
 
-    for (i = 0; i < nb; i++)
+    for (p = L->first; p != NULL; p = p->next)
         printf("%-4d %-15s %-15s %-25s %02d/%02d/%04d %-5d %s\n",
-               m[i].id, m[i].nom, m[i].prenom, m[i].email,
-               m[i].date_inscription.day,
-               m[i].date_inscription.month,
-               m[i].date_inscription.year,
-               m[i].nb_emprunts, status_text(m[i].etat));
+               p->val.id, p->val.nom, p->val.prenom, p->val.email,
+               p->val.date_inscription.day,
+               p->val.date_inscription.month,
+               p->val.date_inscription.year,
+               p->val.nb_emprunts, status_text(p->val.etat));
 }

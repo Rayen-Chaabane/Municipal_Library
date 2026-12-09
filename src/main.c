@@ -128,7 +128,8 @@ void menu_livres(listb *books)
     } while (choix != 0);
 }
 
-void menu_membres(member **members, Loan *loans, fileR *reservations)
+
+void menu_membres(listm *members, Loan *loans, fileR *reservations)
 {
     int choix;
 
@@ -152,11 +153,11 @@ void menu_membres(member **members, Loan *loans, fileR *reservations)
             break;
 
         case 2:
-            member_display(*members);
+            member_display(members);
             break;
 
         case 3:
-            member_modify(*members);
+            member_modify(members);
             break;
 
         case 4:
@@ -164,7 +165,7 @@ void menu_membres(member **members, Loan *loans, fileR *reservations)
             break;
 
         case 5:
-            search_members(*members);
+            search_member(members);
             break;
         }
 
@@ -173,7 +174,7 @@ void menu_membres(member **members, Loan *loans, fileR *reservations)
 
 void menu_emprunts(listb *books, Loan **loans, listH2 *history,
                    ListePenalites *penalties, fileR *reservations,
-                   member *members)
+                   listm *members)
 {
     int choix, member_id, book_id, loan_id, jours;
     int c;
@@ -369,7 +370,7 @@ void menu_emprunts(listb *books, Loan **loans, listH2 *history,
     } while (choix != 0);
 }
 
-void menu_reservations(fileR *reservations, listb *books, member *members)
+void menu_reservations(fileR *reservations, listb *books,listm *members)
 {
     int choix, id;
 
@@ -379,7 +380,6 @@ void menu_reservations(fileR *reservations, listb *books, member *members)
         printf("1. Ajouter\n");
         printf("2. Afficher\n");
         printf("3. Annuler\n");
-        printf("4. Anul\n");
         printf("0. Retour\nChoix : ");
 
         scanf("%d", &choix);
@@ -408,12 +408,6 @@ void menu_reservations(fileR *reservations, listb *books, member *members)
                 printf("Reservation introuvable.\n");
 
             break;
-
-        case 4:
-            printf("ID reservation : ");
-            scanf("%d", &id);
-            void annulerreservation(fileR *f, int id);
-            break;
         }
 
     } while (choix != 0);
@@ -428,11 +422,15 @@ int main(void)
     if (books == NULL)
         books = creer_liste();
 
-    member *members = NULL;
     Loan *loans = NULL;
     fileR reservations;
     listH2 history;
     ListePenalites penalties;
+    listm members;
+    listm_init(&members);
+    members_load(&members);
+
+
 
     initfile(&reservations);
     inithistorique(&history);
@@ -470,11 +468,11 @@ int main(void)
 
         case 3:
             menu_emprunts(books, &loans, &history,
-                          &penalties, &reservations, members);
+                          &penalties, &reservations, &members);
             break;
 
         case 4:
-            menu_reservations(&reservations, books, members);
+            menu_reservations(&reservations, books, &members);
             break;
 
         case 5:
@@ -488,9 +486,8 @@ int main(void)
             afficherPenalites(&penalties);
             break;
         case 7:
-
-            sauvegarde_livre(books, BOOK_FILE);
-            member_save(members);
+           sauvegarde_livre(books, BOOK_FILE);
+            member_save(&members);
             sauvegarder_emprunts(loans, LOAN_FILE);
             enregistrerreservation(&reservations);
             EnregistreH(&history);
@@ -500,8 +497,9 @@ int main(void)
 
     } while (choix != 0);
 
+  
     sauvegarde_livre(books, BOOK_FILE);
-    member_save(members);
+    member_save(&members);
     sauvegarder_emprunts(loans, LOAN_FILE);
     enregistrerreservation(&reservations);
     EnregistreH(&history);
@@ -512,6 +510,7 @@ int main(void)
     libererfile(&reservations);
     libereH(&history);
     libererPenalites(&penalties);
+
 
     return 0;
 }

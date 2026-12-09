@@ -5,8 +5,7 @@
 #include "common.h"
 #include "book.h"
 
-typedef struct member member;
-
+typedef struct listm listm;
 
 typedef struct Loan
 {
@@ -20,7 +19,7 @@ typedef struct Loan
     struct Loan *next;
 } Loan;
 
-int emprunter(listb *L, Loan **loans, member *membres,
+int emprunter(listb *L, Loan **loans, listm *membres,
               int member_id, int book_id,
               Date borrowing_date, Date due_date);
 

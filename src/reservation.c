@@ -71,7 +71,7 @@ bool rechercherreservation(fileR*f,int id){
     return false;
 }
 
-void ajouterreser(fileR *f, listb *livres, member *membres)
+void ajouterreser(fileR *f, listb *livres, listm *membres)
 {
     if (f == NULL || livres == NULL || membres == NULL)
     {

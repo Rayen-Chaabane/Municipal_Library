@@ -6,8 +6,7 @@
 #include "member.h"
 #include "common.h"
 
-/* Borrow a book */
-int emprunter(listb *L, Loan **loans, member *membres,
+int emprunter(listb *L, Loan **loans, listm *membres,
               int member_id, int book_id,
               Date borrowing_date, Date due_date)
 {
@@ -18,14 +17,12 @@ int emprunter(listb *L, Loan **loans, member *membres,
     if (L == NULL || loans == NULL || membres == NULL)
         return 0;
 
-    /* Check member */
     if (!member_exists(membres, member_id))
     {
         printf("Cet adherent n'existe pas.\n");
         return 0;
     }
 
-    /* Check book */
     b = recherche_livre_par_id(L, book_id);
 
     if (b == NULL)
@@ -34,7 +31,6 @@ int emprunter(listb *L, Loan **loans, member *membres,
         return 0;
     }
 
-    /* Check available copies */
     if (b->val.nbr_copy_avaible <= 0)
     {
         printf("Aucun exemplaire disponible.\n");
@@ -42,7 +38,6 @@ int emprunter(listb *L, Loan **loans, member *membres,
         return 0;
     }
 
-    /* Check dates */
     if (!datevalide(borrowing_date) || !datevalide(due_date))
     {
         printf("Date invalide.\n");
@@ -60,7 +55,6 @@ int emprunter(listb *L, Loan **loans, member *membres,
         return 0;
     }
 
-    /* Generate loan ID */
     for (p = *loans; p != NULL; p = p->next)
     {
         if (p->loan_id >= id)
@@ -90,7 +84,6 @@ int emprunter(listb *L, Loan **loans, member *membres,
     return 1;
 }
 
-/* Return a book */
 static int date_avant(Date a, Date b)
 {
     if (a.year != b.year)
@@ -142,7 +135,6 @@ int retourner(listb *L, Loan *loans, int loan_id, Date return_date)
     return 0;
 }
 
-/* Display loans */
 void afficher_emprunts(Loan *loans)
 {
     Loan *p;
@@ -155,7 +147,6 @@ void afficher_emprunts(Loan *loans)
     }
 }
 
-/* Free loan list */
 void liberer_emprunts(Loan **loans)
 {
     Loan *p;
@@ -168,7 +159,6 @@ void liberer_emprunts(Loan **loans)
     }
 }
 
-/* Search loan by ID */
 Loan *rechercher_emprunt(Loan *loans, int id)
 {
     Loan *p;
@@ -182,7 +172,6 @@ Loan *rechercher_emprunt(Loan *loans, int id)
     return NULL;
 }
 
-/* Save loans */
 int sauvegarder_emprunts(Loan *loans, const char *fichier)
 {
     FILE *f = fopen(fichier, "w");
@@ -206,7 +195,6 @@ int sauvegarder_emprunts(Loan *loans, const char *fichier)
     return 1;
 }
 
-/* Load loans */
 int charger_emprunts(Loan **loans, const char *fichier)
 {
     FILE *f = fopen(fichier, "r");

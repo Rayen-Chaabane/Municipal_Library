@@ -23,7 +23,7 @@ typedef struct fileR
 
 void initfile(fileR *f);
 bool estvide(fileR *f);
-void ajouterreser(fileR *f, listb *livres, member *membres);
+void ajouterreser(fileR *f, listb *livres, listm *members);
 void afficherreservation(fileR *f);
 void traiterreservation(fileR *f);
 void enregistrerreservation(fileR *f);

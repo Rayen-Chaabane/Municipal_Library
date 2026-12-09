@@ -1,4 +1,3 @@
-
 #ifndef MEMBER_H
 #define MEMBER_H
 
@@ -34,20 +33,22 @@ typedef struct noeudm
     struct noeudm *next;
 } noeudm;
 
-typedef struct
+typedef struct listm
 {
     noeudm *first;
     int nbr;
 } listm;
 
-int members_load(member **m);
-int member_save(member *m);
-void member_free(member **m);
-void member_add(member **m);
-void member_modify(member *m);
-void member_delete(member **m, Loan *l, struct fileR *res);
-void member_display(member *m);
+void listm_init(listm *L);
+int  members_load(listm *L);
+int  member_save(listm *L);
+void member_free(listm *L);
+void member_add(listm *L);
+void member_modify(listm *L);
+void member_delete(listm *L, Loan *l, struct fileR *res);
+void member_display(listm *L);
 
-int member_exists(member *m, int id);
+member *member_find(listm *L, int id);
+int     member_exists(listm *L, int id);
 
 #endif
